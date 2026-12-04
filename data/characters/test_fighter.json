@@ -1,0 +1,53 @@
+{
+  "name": "方块人",
+  "hp": 500,
+  "mp": 500,
+  "mp_regen": 0.5,
+  "walk_speed": 1.6,
+  "walk_depth_speed": 1.1,
+  "run_speed": 3.4,
+  "jump_power": 5.0,
+  "body": { "w": 24, "h": 48 },
+  "attacks": {
+    "punch1": {
+      "startup": 3, "active": 3, "recovery": 7,
+      "damage": 20, "knockback": [1.0, 0.0],
+      "hitbox": { "x": 16, "y": 30, "w": 20, "h": 14 },
+      "next": "punch2"
+    },
+    "punch2": {
+      "startup": 3, "active": 3, "recovery": 7,
+      "damage": 20, "knockback": [1.0, 0.0],
+      "hitbox": { "x": 16, "y": 30, "w": 20, "h": 14 },
+      "next": "punch3"
+    },
+    "punch3": {
+      "startup": 5, "active": 4, "recovery": 14,
+      "damage": 35, "knockback": [3.0, 3.5], "launch": true,
+      "hitbox": { "x": 18, "y": 28, "w": 26, "h": 20 }
+    },
+    "run_attack": {
+      "startup": 3, "active": 6, "recovery": 12,
+      "damage": 40, "knockback": [3.5, 3.0], "launch": true,
+      "hitbox": { "x": 16, "y": 24, "w": 28, "h": 24 }
+    },
+    "jump_attack": {
+      "startup": 2, "active": 8, "recovery": 4,
+      "damage": 30, "knockback": [2.0, 2.0], "launch": true,
+      "hitbox": { "x": 14, "y": 16, "w": 24, "h": 22 }
+    },
+    "energy_ball": {
+      "startup": 8, "active": 1, "recovery": 14,
+      "damage": 0, "knockback": [0.0, 0.0],
+      "hitbox": { "x": 0, "y": 0, "w": 0, "h": 0 },
+      "mp": 75,
+      "projectile": {
+        "speed": 4.5, "damage": 40, "knockback": [3.0, 3.0], "launch": true,
+        "w": 14, "h": 12, "y": 30, "life": 120
+      }
+    }
+  },
+  "specials": [
+    { "command": ["D", "F", "A"], "attack": "energy_ball" }
+  ]
+}

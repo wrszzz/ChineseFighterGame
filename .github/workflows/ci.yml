@@ -1,0 +1,46 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      GODOT_VERSION: 4.3-stable
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Godot (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip -d godot_bin
+          cp "godot_bin/Godot_v${GODOT_VERSION}_linux.x86_64" ./godot
+          chmod +x ./godot
+
+      - name: Download Godot (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/godotengine/godot/releases/download/$env:GODOT_VERSION/Godot_v$($env:GODOT_VERSION)_win64.exe.zip" -OutFile godot.zip
+          Expand-Archive godot.zip -DestinationPath godot_bin
+          Copy-Item "godot_bin/Godot_v$($env:GODOT_VERSION)_win64_console.exe" godot.exe
+
+      - name: Import project
+        run: ./godot --headless --editor --quit || true
+
+      - name: Run tests
+        run: |
+          ./godot --headless --script res://tests/run_tests.gd 2>&1 | tee test_output.txt
+          grep -q "ALL TESTS PASSED" test_output.txt
+          if grep -q "SCRIPT ERROR\|Parse Error" test_output.txt; then
+            echo "发现脚本错误"
+            exit 1
+          fi
