@@ -1,0 +1,16 @@
+# Godot 自动生成的缓存
+.godot/
+*.tmp
+# 导出结果
+/build/
+/export/
+# 导出设置可能含签名密钥，不提交
+export_presets.cfg
+# 本地下载的 Godot 程序（CI 用）
+/godot
+/godot.exe
+/godot_bin/
+*.zip
+# 系统文件
+.DS_Store
+Thumbs.db
